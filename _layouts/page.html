@@ -2,11 +2,22 @@
 layout: default
 ---
 
+{% assign heading_language = page.lang | default: site.default_lang %}
+{% assign page_heading = page.heading %}
+{% unless page_heading %}
+  {% assign localized_heading = site.data.site_meta[site.active_lang].page_titles[page.id] | default: site.data.translations[site.active_lang].site.page_titles[page.id] %}
+  {% if localized_heading %}
+    {% assign page_heading = localized_heading %}
+    {% assign heading_language = site.active_lang %}
+  {% else %}
+    {% assign page_heading = site.data.site_meta[site.default_lang].page_titles[page.id] | default: site.data.translations[site.default_lang].site.page_titles[page.id] | default: page.title %}
+  {% endif %}
+{% endunless %}
 <section class="content-page{% if page.page_class %} {{ page.page_class }}{% endif %}">
   <header class="content-page-header">
-    <h1>{{ page.heading | default: page.title }}</h1>
+    <h1 lang="{{ heading_language }}">{{ page_heading }}</h1>
     {% if page.intro %}
-    <p class="content-page-intro">{{ page.intro }}</p>
+    <p class="content-page-intro" lang="{{ page.lang | default: site.default_lang }}">{{ page.intro }}</p>
     {% endif %}
   </header>
   <div class="content-page-body">

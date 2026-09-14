@@ -9,9 +9,6 @@
 {% assign ui = site.data.ui[site.active_lang] | default: site.data.ui[site.default_lang] %}
 {% if person.aboutpage %}
 <article class="staff-card">
-  {% if person.path %}
-  <a class="staff-card-link no-icon" href="{{ person.path | relative_url }}" aria-label="{{ person_name | escape }}">
-  {% endif %}
     <img
       class="staff-card-image"
       src="{{ person.pfp | relative_url }}"
@@ -21,13 +18,10 @@
       height="{{ person.pfp_height | default: 672 }}"
     />
     <div class="staff-card-content"{% if person_fallback %} lang="{{ site.default_lang }}"{% endif %}>
-      <h2>{{ person_name }}</h2>
+      <h2>{% if person.path %}<a class="staff-card-link no-icon" href="{{ person.path | relative_url }}">{{ person_name }}</a>{% else %}{{ person_name }}{% endif %}</h2>
       <p class="staff-role">{{ person_role }}</p>
       <p>{{ person_bio }}</p>
     </div>
-  {% if person.path %}
-  </a>
-  {% endif %}
   {% if person.socials %}
     <div class="staff-card-socials-wrap">
       <ul class="staff-socials" aria-label="{{ person_name | escape }} {{ ui.social_links | escape }}">

@@ -22,6 +22,7 @@ async function copyText(text) {
 }
 
 function setupCopyButtons() {
+  const labels = document.body.dataset;
   document.querySelectorAll("[data-copy-ip]").forEach((button) => {
     const serverAddress = button.dataset.copyIp;
     if (!serverAddress) return;
@@ -29,12 +30,16 @@ function setupCopyButtons() {
     button.addEventListener("click", async () => {
       try {
         await copyText(serverAddress);
+        button.dataset.copyFeedback = labels.copiedLabel || "Copied!";
         button.classList.add("copied");
-        announce(`Server address copied: ${serverAddress}`);
-        window.setTimeout(() => button.classList.remove("copied"), 2000);
+        announce((labels.copySuccess || "Server address copied: {address}").replace("{address}", serverAddress));
+        window.setTimeout(() => {
+          button.classList.remove("copied");
+          delete button.dataset.copyFeedback;
+        }, 2000);
       } catch (error) {
         console.error("Failed to copy server address", error);
-        announce(`Could not copy automatically. Server address: ${serverAddress}`);
+        announce((labels.copyFailure || "Could not copy automatically. Server address: {address}").replace("{address}", serverAddress));
       }
     });
   });
@@ -46,10 +51,14 @@ function setupMenu() {
   if (!menuButton || !menu) return;
 
   const menuItems = () =>
-    Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
+    Array.from(menu.querySelectorAll('a[href], button:not([disabled])')).filter(
+      (item) => !item.hidden && item.getClientRects().length > 0,
+    );
 
   const backgroundElements = () =>
-    Array.from(document.querySelectorAll("#main-content, .footer, #backToTopBtn"));
+    Array.from(document.querySelectorAll(
+      ".skip-link, #main-content, .footer, #backToTopBtn, .topbar > :not(#hamburger)",
+    ));
 
   function setBackgroundInert(inert) {
     backgroundElements().forEach((element) => {
@@ -100,16 +109,13 @@ function setupMenu() {
     }
 
     if (event.key !== "Tab") return;
-    const items = menuItems();
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first?.focus();
-    }
+    const items = [menuButton, ...menuItems()];
+    const currentIndex = items.indexOf(document.activeElement);
+    const nextIndex = currentIndex < 0
+      ? (event.shiftKey ? items.length - 1 : 0)
+      : (currentIndex + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+    event.preventDefault();
+    items[nextIndex].focus();
   });
 
   window.addEventListener("resize", () => {
@@ -127,11 +133,40 @@ function setupAnchorScrolling() {
       const target = document.getElementById(anchor.hash.slice(1));
       if (!target) return;
       event.preventDefault();
+      const isSkipLink = anchor.classList.contains("skip-link");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      if (isSkipLink) target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: isSkipLink || reduceMotion ? "auto" : "smooth", block: "start" });
       history.pushState(null, "", anchor.hash);
     });
   });
+}
+
+function setupHeroMotion() {
+  const button = document.querySelector("[data-hero-motion-toggle]");
+  if (!button) return;
+  const words = document.getElementById(button.getAttribute("aria-controls"));
+  if (!words) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const labels = document.body.dataset;
+  let paused = false;
+
+  function updateMotion() {
+    words.classList.toggle("is-paused", paused || reduceMotion.matches);
+    button.hidden = reduceMotion.matches;
+    button.dataset.paused = String(paused);
+    button.textContent = paused
+      ? (labels.resumeAnimation || "Resume animation")
+      : (labels.pauseAnimation || "Pause animation");
+  }
+
+  button.addEventListener("click", () => {
+    paused = !paused;
+    updateMotion();
+  });
+  reduceMotion.addEventListener("change", updateMotion);
+  updateMotion();
 }
 
 function setupLanguageSelect() {
@@ -164,6 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMenu();
   setupCopyButtons();
   setupAnchorScrolling();
+  setupHeroMotion();
   setupLanguageSelect();
   setupBackToTop();
 });

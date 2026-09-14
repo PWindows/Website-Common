@@ -3,22 +3,25 @@
 {% assign ui = site.data.ui[site.active_lang] | default: site.data.ui[site.default_lang] %}
 {% assign is_english_fallback = page.english_fallback | default: false %}
 {% assign default_site_meta = site.data.site_meta[site.default_lang] %}
-{% assign active_site_meta = site.data.site_meta[site.active_lang] | default: default_site_meta %}
+{% assign active_site_meta = site.data.site_meta[site.active_lang] %}
+{% assign active_translation_meta = site.data.translations[site.active_lang].site %}
+{% assign default_translation_meta = site.data.translations[site.default_lang].site %}
 {% if site.active_lang != site.default_lang and page.lang == site.default_lang %}
   {% assign is_english_fallback = true %}
 {% endif %}
 <!doctype html>
 <html lang="{{ site.active_lang }}" dir="{{ text_direction }}">
   <head>
-    {% assign page_description = page.summary | default: active_site_meta.descriptions[page.id] | default: page.description | default: default_site_meta.descriptions[page.id] | default: site.description %}
+    {% assign page_description = page.summary | default: active_site_meta.descriptions[page.id] | default: active_translation_meta.descriptions[page.id] | default: default_site_meta.descriptions[page.id] | default: default_translation_meta.descriptions[page.id] | default: page.description | default: site.description %}
     {% assign page_image = page.social_image | default: page.banner | default: page.image | default: '/assets/PWindows.svg' %}
     {% assign asset_revision = site.github.build_revision %}
     {% unless asset_revision %}
       {% assign asset_revision = site.time | date: '%s' %}
     {% endunless %}
-    {% assign site_name = active_site_meta.name | default: default_site_meta.name | default: site.data.translations[site.active_lang].site.name | default: site.data.translations[site.default_lang].site.name | default: site.title %}
-    {% assign site_tagline = active_site_meta.tagline | default: default_site_meta.tagline | default: site.data.translations[site.active_lang].site.tagline | default: site.data.translations[site.default_lang].site.tagline | default: site.description %}
-    {% assign page_title = active_site_meta.page_titles[page.id] | default: default_site_meta.page_titles[page.id] | default: site.data.translations[site.active_lang].site.page_titles[page.id] | default: site.data.translations[site.default_lang].site.page_titles[page.id] | default: page.title | default: site.title %}
+    {% assign site_name = active_site_meta.name | default: active_translation_meta.name | default: default_site_meta.name | default: default_translation_meta.name | default: site.title %}
+    {% assign site_tagline = active_site_meta.tagline | default: active_translation_meta.tagline | default: default_site_meta.tagline | default: default_translation_meta.tagline | default: site.description %}
+    {% assign page_title = active_site_meta.page_titles[page.id] | default: active_translation_meta.page_titles[page.id] | default: default_site_meta.page_titles[page.id] | default: default_translation_meta.page_titles[page.id] | default: page.title | default: site.title %}
+    {% if page.layout == 'news' %}{% assign page_title = page.title %}{% endif %}
     {% assign author = site.data.staff[page.author] %}
     {% assign localized_author = author[site.active_lang] %}
     {% assign author_name = localized_author.name | default: author[site.default_lang].name %}
@@ -37,7 +40,7 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ page_full_title | strip }}</title>
+    <title>{{ page_full_title | strip | escape }}</title>
     {% include i18n-head.html %}
     <meta name="title" content="{{ page_full_title | strip | escape }}" />
     <meta name="application-name" content="{{ site_name | escape }}" />
@@ -146,11 +149,17 @@
     <link rel="stylesheet" href="{{ css_file | relative_url }}" />
     {% endfor %} {% endif %}
   </head>
-  <body data-active-lang="{{ site.active_lang }}">
+  <body data-active-lang="{{ site.active_lang }}"
+    data-copy-success="{{ ui.copy_success | escape }}"
+    data-copy-failure="{{ ui.copy_failure | escape }}"
+    data-copied-label="{{ ui.copied | escape }}"
+    data-flip-card-details="{{ ui.flip_card_details | escape }}"
+    data-pause-animation="{{ ui.pause_animation | escape }}"
+    data-resume-animation="{{ ui.resume_animation | escape }}">
     <a class="skip-link" href="#main-content">{{ ui.skip_to_content | escape }}</a>
     {% include header.html %}
     <div class="sr-only" id="site-status" role="status" aria-live="polite"></div>
-    <main id="main-content"{% if is_english_fallback %} lang="{{ site.default_lang }}"{% endif %}>
+    <main id="main-content" tabindex="-1"{% if page.english_fallback %} lang="{{ site.default_lang }}"{% endif %}>
       {% include fallback-notice.html show=is_english_fallback %}
       {{ content }}
     </main>

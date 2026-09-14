@@ -29,3 +29,43 @@ jobs:
         run: ruby tools/verify-package.rb
       - name: Check whitespace
         run: git diff --check
+
+  consumers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - repository: Website
+            site: website
+            ref: redesign
+          - repository: Shop
+            site: shop
+            ref: main
+    env:
+      BUNDLE_LOCAL__PWINDOWS___THEME: ${{ github.workspace }}
+      BUNDLE_DISABLE_LOCAL_BRANCH_CHECK: 'true'
+      BUNDLE_DISABLE_LOCAL_REVISION_CHECK: 'true'
+      BUNDLE_FROZEN: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: PWindows/${{ matrix.repository }}
+          ref: ${{ matrix.ref }}
+          path: .consumer
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.10'
+          working-directory: .consumer
+          bundler-cache: true
+      - name: Build consumer with candidate theme
+        working-directory: .consumer
+        run: bundle exec jekyll build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check shared browser behavior
+        run: |
+          npm ci --prefix tools/browser
+          npm exec --prefix tools/browser -- playwright install --with-deps chromium
+          BROWSER_SITE=${{ matrix.site }} WEBSITE_SITE_DIR="$PWD/.consumer/_site" SHOP_SITE_DIR="$PWD/.consumer/_site" npm --prefix tools/browser test -- shared.spec.mjs

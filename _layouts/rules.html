@@ -5,7 +5,7 @@ id: rules
 
 <section class="rules-section">
     <div class="rules-container">
-        <h1 class="rules-heading">PWindows Server Rules</h1>
+        <h1 class="rules-heading">{{ site.data.translations[site.active_lang].site.page_titles.rules | default: page.title }}</h1>
         {% assign rules_fallback = false %}
         {% if site.active_lang != site.default_lang %}{% assign rules_fallback = true %}{% endif %}
         {% include fallback-notice.html show=rules_fallback %}
@@ -13,7 +13,7 @@ id: rules
         {% if page.last_updated %}
         <div class="last-updated-rules">
           {% assign ui = site.data.ui[site.active_lang] | default: site.data.ui[site.default_lang] %}
-          <p><i>{{ ui.last_updated }}: {{ page.last_updated | date: "%B %-d, %Y at %-I:%M %p" }}</i></p>
+          <p><i>{{ ui.last_updated }}: <time datetime="{{ page.last_updated | date_to_xmlschema }}">{{ page.last_updated | date: ui.datetime_format }}</time></i></p>
         </div>
         {% endif %}
     </div>

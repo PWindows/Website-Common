@@ -13,7 +13,7 @@ layout: default
 
 <section class="content-page">
   <header class="content-page-header">
-    <h1>{{ department_name }}</h1>
+    <h1{% if department_fallback %} lang="{{ site.default_lang }}"{% endif %}>{{ department_name }}</h1>
     <p class="content-page-intro">{{ site.data.translations[site.active_lang].departments[department_intro] }}</p>
   </header>
   <div class="content-page-body">
