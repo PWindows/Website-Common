@@ -77,13 +77,16 @@ layout: default
   <hr class="read-more-divider" />
   <div class="share-story">
     <p class="share-story-label">{{ ui.share_story }}</p>
+    {% assign share_x = ui.share_on | replace: "{platform}", "X" %}
+    {% assign share_reddit = ui.share_on | replace: "{platform}", "Reddit" %}
+    {% assign share_facebook = ui.share_on | replace: "{platform}", "Facebook" %}
     <div class="share-story-links">
       <a
         class="share-icon no-icon"
         href="https://twitter.com/intent/tweet?url={{ localized_article_url | url_encode }}&amp;text={{ page.title | url_encode }}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="{{ ui.share_on | replace: '{platform}', 'X' }}"
+        aria-label="{{ share_x }}"
       >
         <img class="share-icon-img" src="{{ '/assets/mojang/svg/icons/pixel-twitter.svg' | relative_url }}" alt="" width="16" height="16" />
       </a>
@@ -92,7 +95,7 @@ layout: default
         href="https://www.reddit.com/submit?url={{ localized_article_url | url_encode }}&amp;title={{ page.title | url_encode }}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="{{ ui.share_on | replace: '{platform}', 'Reddit' }}"
+        aria-label="{{ share_reddit }}"
       >
         <img class="share-icon-img" src="{{ '/assets/mojang/svg/icons/pixel-reddit.svg' | relative_url }}" alt="" width="16" height="16" />
       </a>
@@ -101,7 +104,7 @@ layout: default
         href="https://www.facebook.com/sharer/sharer.php?u={{ localized_article_url | url_encode }}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="{{ ui.share_on | replace: '{platform}', 'Facebook' }}"
+        aria-label="{{ share_facebook }}"
       >
         <img class="share-icon-img" src="{{ '/assets/mojang/svg/icons/pixel-facebook.svg' | relative_url }}" alt="" width="16" height="16" />
       </a>
