@@ -10,7 +10,7 @@
 <!doctype html>
 <html lang="{{ site.active_lang }}" dir="{{ text_direction }}">
   <head>
-    {% assign page_description = page.summary | default: active_site_meta.descriptions[page.id] | default: page.description | default: default_site_meta.descriptions[page.id] | default: site.description %}
+    {% assign page_description = page.summary | default: active_site_meta.descriptions[page.id] | default: site.data.translations[site.active_lang].site.descriptions[page.id] | default: default_site_meta.descriptions[page.id] | default: site.data.translations[site.default_lang].site.descriptions[page.id] | default: page.description | default: site.description %}
     {% assign page_image = page.social_image | default: page.banner | default: page.image | default: '/assets/PWindows.svg' %}
     {% assign asset_revision = site.github.build_revision %}
     {% unless asset_revision %}
@@ -18,7 +18,11 @@
     {% endunless %}
     {% assign site_name = active_site_meta.name | default: default_site_meta.name | default: site.data.translations[site.active_lang].site.name | default: site.data.translations[site.default_lang].site.name | default: site.title %}
     {% assign site_tagline = active_site_meta.tagline | default: default_site_meta.tagline | default: site.data.translations[site.active_lang].site.tagline | default: site.data.translations[site.default_lang].site.tagline | default: site.description %}
-    {% assign page_title = active_site_meta.page_titles[page.id] | default: default_site_meta.page_titles[page.id] | default: site.data.translations[site.active_lang].site.page_titles[page.id] | default: site.data.translations[site.default_lang].site.page_titles[page.id] | default: page.title | default: site.title %}
+    {% if page.layout == 'news' %}
+      {% assign page_title = page.title %}
+    {% else %}
+      {% assign page_title = active_site_meta.page_titles[page.id] | default: site.data.translations[site.active_lang].site.page_titles[page.id] | default: default_site_meta.page_titles[page.id] | default: site.data.translations[site.default_lang].site.page_titles[page.id] | default: page.title | default: site.title %}
+    {% endif %}
     {% assign author = site.data.staff[page.author] %}
     {% assign localized_author = author[site.active_lang] %}
     {% assign author_name = localized_author.name | default: author[site.default_lang].name %}
