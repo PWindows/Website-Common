@@ -42,7 +42,7 @@ layout: default
     <aside class="author-info">
       <img
         src="{{ staff_member.pfp | relative_url }}"
-        alt="{{ person_name }} Profile Picture"
+        alt="{{ person_name | escape }} {{ ui.profile_picture | escape }}"
         class="author-pfp"
         width="160"
         height="160"
@@ -60,10 +60,12 @@ layout: default
       <p class="author-date">
         <span class="label">{{ ui.published }}</span>
       </p>
-      <p>{{ page.date | date: "%B %d, %Y" }}</p>
+      <p>
+        <time lang="{{ site.active_lang }}" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: ui.date_format }}</time>
+      </p>
     </aside>
 
-    <div class="article">
+    <div class="article" lang="{{ page.lang }}">
       <h1 class="article-title">{{ page.title }}</h1>
       <p class="summary">{{ page.summary }}</p>
       <div class="content">{{ content }}</div>
@@ -71,7 +73,7 @@ layout: default
   </div>
 </article>
 
-<section class="share-story-section">
+<section class="share-story-section" lang="{{ site.active_lang }}">
   <hr class="read-more-divider" />
   <div class="share-story">
     <p class="share-story-label">{{ ui.share_story }}</p>
@@ -81,7 +83,7 @@ layout: default
         href="https://twitter.com/intent/tweet?url={{ localized_article_url | url_encode }}&amp;text={{ page.title | url_encode }}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share on X"
+        aria-label="{{ ui.share_on | replace: '{platform}', 'X' }}"
       >
         <img class="share-icon-img" src="{{ '/assets/mojang/svg/icons/pixel-twitter.svg' | relative_url }}" alt="" width="16" height="16" />
       </a>
@@ -90,7 +92,7 @@ layout: default
         href="https://www.reddit.com/submit?url={{ localized_article_url | url_encode }}&amp;title={{ page.title | url_encode }}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share on Reddit"
+        aria-label="{{ ui.share_on | replace: '{platform}', 'Reddit' }}"
       >
         <img class="share-icon-img" src="{{ '/assets/mojang/svg/icons/pixel-reddit.svg' | relative_url }}" alt="" width="16" height="16" />
       </a>
@@ -99,7 +101,7 @@ layout: default
         href="https://www.facebook.com/sharer/sharer.php?u={{ localized_article_url | url_encode }}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share on Facebook"
+        aria-label="{{ ui.share_on | replace: '{platform}', 'Facebook' }}"
       >
         <img class="share-icon-img" src="{{ '/assets/mojang/svg/icons/pixel-facebook.svg' | relative_url }}" alt="" width="16" height="16" />
       </a>
