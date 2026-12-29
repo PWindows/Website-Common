@@ -44,7 +44,7 @@ en-us:
       rd: "Roblox Department"
       ud: "Unity Department"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Coming soon"
   index:
@@ -215,7 +215,7 @@ zh-cn:
       rd: "《罗布乐思》部门"
       ud: "Unity部门"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "即将上线"
   index:
@@ -386,7 +386,7 @@ en-gb:
       rd: "Roblox Department"
       ud: "Unity Department"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Coming soon"
   index:
@@ -557,7 +557,7 @@ es-es:
       rd: "Departamento de Roblox"
       ud: "Departamento de Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Próximamente"
   index:
@@ -728,7 +728,7 @@ es-mx:
       rd: "Departamento de Roblox"
       ud: "Departamento de Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Próximamente"
   index:
@@ -899,7 +899,7 @@ fr-fr:
       rd: "Département Roblox"
       ud: "Département Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Bientôt disponible"
   index:
@@ -1070,7 +1070,7 @@ fr-ca:
       rd: "Département Roblox"
       ud: "Département Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Bientôt disponible"
   index:
@@ -1241,7 +1241,7 @@ de-de:
       rd: "Roblox-Abteilung"
       ud: "Unity-Abteilung"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Demnächst verfügbar"
   index:
@@ -1412,7 +1412,7 @@ it-it:
       rd: "Dipartimento Roblox"
       ud: "Dipartimento Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Prossimamente"
   index:
@@ -1583,7 +1583,7 @@ pt-pt:
       rd: "Departamento de Roblox"
       ud: "Departamento de Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Em breve"
   index:
@@ -1754,7 +1754,7 @@ pt-br:
       rd: "Departamento Roblox"
       ud: "Departamento Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Em breve"
   index:
@@ -1925,7 +1925,7 @@ ja-jp:
       rd: "Roblox部門"
       ud: "Unity部門"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "近日公開"
   index:
@@ -2096,7 +2096,7 @@ ko-kr:
       rd: "Roblox 부서"
       ud: "Unity 부서"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "출시 예정"
   index:
@@ -2267,7 +2267,7 @@ ru-ru:
       rd: "Отдел Roblox"
       ud: "Отдел Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Скоро"
   index:
@@ -2438,7 +2438,7 @@ nl-nl:
       rd: "Roblox-afdeling"
       ud: "Unity-afdeling"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Binnenkort"
   index:
@@ -2609,7 +2609,7 @@ pl-pl:
       rd: "Dział Roblox"
       ud: "Dział Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Wkrótce"
   index:
@@ -2780,7 +2780,7 @@ sv-se:
       rd: "Roblox-avdelningen"
       ud: "Unity-avdelningen"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Kommer snart"
   index:
@@ -2951,7 +2951,7 @@ da-dk:
       rd: "Roblox-afdeling"
       ud: "Unity-afdeling"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Kommer snart"
   index:
@@ -3122,7 +3122,7 @@ no-no:
       rd: "Roblox-avdeling"
       ud: "Unity-avdeling"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Kommer snart"
   index:
@@ -3293,7 +3293,7 @@ fi-fi:
       rd: "Roblox-osasto"
       ud: "Unity-osasto"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Tulossa pian"
   index:
@@ -3464,7 +3464,7 @@ tr-tr:
       rd: "Roblox Departmanı"
       ud: "Unity Departmanı"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Yakında"
   index:
@@ -3635,7 +3635,7 @@ ar-sa:
       rd: "قسم Roblox"
       ud: "قسم Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "قريباً"
   index:
@@ -3806,7 +3806,7 @@ he-il:
       rd: "מחלקת Roblox"
       ud: "מחלקת Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "בקרוב"
   index:
@@ -3977,7 +3977,7 @@ hi-in:
       rd: "Roblox विभाग"
       ud: "Unity विभाग"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "जल्द आ रहा है"
   index:
@@ -4148,7 +4148,7 @@ th-th:
       rd: "แผนก Roblox"
       ud: "แผนก Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "เร็วๆ นี้"
   index:
@@ -4319,7 +4319,7 @@ vi-vn:
       rd: "Bộ phận Roblox"
       ud: "Bộ phận Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Sắp ra mắt"
   index:
@@ -4490,7 +4490,7 @@ id-id:
       rd: "Departemen Roblox"
       ud: "Departemen Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Segera hadir"
   index:
@@ -4661,7 +4661,7 @@ ms-my:
       rd: "Jabatan Roblox"
       ud: "Jabatan Unity"
       oob: "Obby of Dominance"
-      sc: "Sacred Remains"
+      sr: "Sacred Remains"
   placeholder:
     comingsoon-server: "Akan datang"
   index:
