@@ -150,7 +150,7 @@
     <a class="skip-link" href="#main-content">{{ ui.skip_to_content | escape }}</a>
     {% include header.html %}
     <div class="sr-only" id="site-status" role="status" aria-live="polite"></div>
-    <main id="main-content"{% if is_english_fallback %} lang="{{ site.default_lang }}"{% endif %}>
+    <main id="main-content" tabindex="-1"{% if is_english_fallback %} lang="{{ site.default_lang }}"{% endif %}>
       {% include fallback-notice.html show=is_english_fallback %}
       {{ content }}
     </main>
