@@ -156,7 +156,7 @@ en-us:
     intro: "Choose the channel that best matches what you need help with."
     support:
       title: "Support"
-      text: "For account, server, shop, or moderation help, open a request in the support portal."
+      text: "For account, server, shop, or moderation help, open a request in the Discord support portal."
       btn: "Open support"
     community:
       title: "Community"
