@@ -146,7 +146,7 @@
     <link rel="stylesheet" href="{{ css_file | relative_url }}" />
     {% endfor %} {% endif %}
   </head>
-  <body data-active-lang="{{ site.active_lang }}">
+  <body data-active-lang="{{ site.active_lang }}" data-copy-success="{{ ui.copy_success | escape }}" data-copy-failure="{{ ui.copy_failure | escape }}" data-copied-label="{{ ui.copied | escape }}" data-flip-card-details="{{ ui.flip_card_details | escape }}" data-pause-animation="{{ ui.pause_animation | escape }}" data-resume-animation="{{ ui.resume_animation | escape }}">
     <a class="skip-link" href="#main-content">{{ ui.skip_to_content | escape }}</a>
     {% include header.html %}
     <div class="sr-only" id="site-status" role="status" aria-live="polite"></div>
