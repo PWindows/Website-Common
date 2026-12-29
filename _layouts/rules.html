@@ -5,7 +5,7 @@ id: rules
 
 <section class="rules-section">
     <div class="rules-container">
-        <h1 class="rules-heading">PWindows Server Rules</h1>
+        <h1 class="rules-heading">{{ site.data.translations[site.active_lang].site.page_titles.rules | default: site.data.translations[site.default_lang].site.page_titles.rules }}</h1>
         {% assign rules_fallback = false %}
         {% if site.active_lang != site.default_lang %}{% assign rules_fallback = true %}{% endif %}
         {% include fallback-notice.html show=rules_fallback %}
